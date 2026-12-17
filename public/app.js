@@ -101,7 +101,7 @@ function reset(){
   $('metric').value='rate'
   focusService('')
 }
-fetch('/api/usage').then(r=>r.json()).then(rows=>{
+fetch('./usage.json').then(r=>r.json()).then(rows=>{
   data=rows
   names=[...new Set(rows.map(r=>r.service))].sort()
   days=[...new Set(rows.map(r=>r.date))]
