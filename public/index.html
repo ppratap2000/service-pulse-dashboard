@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pulse · Service overview</title>
+<link rel="stylesheet" href="style.css"><script defer src="stats.js"></script><script defer src="app.js"></script></head>
+<body><header><nav><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#536bff"/><path d="M4 17h6l4-10 5 18 3-8h6" stroke="white" fill="none" stroke-width="2.4" stroke-linejoin="round"/></svg>Pulse <span>Operations</span><small>Data through Oct 30, 2026</small></nav></header>
+<main><section class="heading"><h1>Service overview</h1><div class="filters">
+<select id="service" aria-label="Service"><option value="">All services</option></select>
+<div class="dates"><input type="date" id="from" aria-label="Start date"> – <input type="date" id="to" aria-label="End date"></div>
+<button id="reset">Reset</button></div></section>
+<div id="status" role="status">Loading usage…</div>
+<div id="dashboard" hidden>
+<section id="metrics"></section>
+<section class="grid"><article><div class="row"><h2>Daily trend</h2><select id="metric" aria-label="Trend metric"><option value="rate">Error rate</option><option value="requests">Requests</option><option value="cost">Cost</option></select></div><div id="chart"></div></article>
+<article id="signal"></article></section>
+<article class="table"><div class="row"><h2>Service breakdown</h2><input type="search" id="query" placeholder="Search services" aria-label="Search breakdown"></div>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Requests</th><th>Errors</th><th>Error rate ↓</th><th>Daily p95 peak</th><th>Cost</th></tr></thead><tbody id="body"></tbody></table></div></article>
+</div>
+<details><summary>Data quality &amp; calculation notes</summary>
+<p>239 of 240 service days are available. One duplicate payments-api row on Oct 12 was removed. On Oct 19, a conflicting Payments-API row was excluded and web-gateway has no record. Totals for that day are partial.</p>
+<p>Search’s negative Oct 9 cost is excluded pending verification. Missing daily p95 values for media-resize on Oct 5 and auth-api on Oct 15 are skipped. * marks partial figures. A dash means unavailable.</p>
+<p>Error rate is total errors divided by total requests. Peak latency is the highest reported daily p95. The alert flags the largest increase of at least 0.25 percentage points across two complete, consecutive windows of up to seven days each, ending on the selected end date.</p></details>
+</main></body></html>
